@@ -1,0 +1,24 @@
+{
+  "name": "pi-web-ui-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "proxy": "tsx ../05-pi-web-ui-proxy.ts"
+  },
+  "dependencies": {
+    "@mariozechner/mini-lit": "^0.2.0",
+    "@mariozechner/pi-ai": "file:../../../pi_agent_wk/pi-mono/packages/ai",
+    "@mariozechner/pi-agent-core": "file:../../../pi_agent_wk/pi-mono/packages/agent",
+    "@mariozechner/pi-web-ui": "file:../../../pi_agent_wk/pi-mono/packages/web-ui",
+    "@tailwindcss/vite": "^4.1.17",
+    "lit": "^3.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vite": "^7.1.6"
+  }
+}

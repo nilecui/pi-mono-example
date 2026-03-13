@@ -1,0 +1,36 @@
+{
+  "name": "pi-mono-course-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "01:chat":      "tsx 01-pi-ai/01-simple-chat.ts",
+    "01:stream":    "tsx 01-pi-ai/02-streaming.ts",
+    "01:tools":     "tsx 01-pi-ai/03-tool-calling.ts",
+    "01:multiturn": "tsx 01-pi-ai/04-multi-turn.ts",
+    "01:switch":    "tsx 01-pi-ai/05-provider-switch.ts",
+    "01:custom":    "tsx 01-pi-ai/06-custom-provider.ts",
+    "02:agent":     "tsx 02-pi-agent-core/01-basic-agent.ts",
+    "02:tools":     "tsx 02-pi-agent-core/02-agent-with-tools.ts",
+    "02:events":    "tsx 02-pi-agent-core/03-agent-events.ts",
+    "02:employee":  "tsx 02-pi-agent-core/04-employee-agent.ts",
+    "02:state":     "tsx 02-pi-agent-core/05-state-management.ts",
+    "03:tui":       "tsx 03-pi-tui/01-hello-tui.ts",
+    "03:list":      "tsx 03-pi-tui/02-list-component.ts",
+    "04:minimal":   "tsx 04-pi-coding-agent/01-minimal.ts",
+    "04:tools":     "tsx 04-pi-coding-agent/02-custom-tools.ts",
+    "05:proxy":     "tsx 05-pi-web-ui/03-cors-proxy.ts",
+    "06:prompt":    "tsx 06-pi-mom/01-system-prompt.ts",
+    "06:events":    "tsx 06-pi-mom/02-event-system.ts",
+    "06:memory":    "tsx 06-pi-mom/03-memory-and-tools.ts"
+  },
+  "dependencies": {
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-agent-core": "*",
+    "@mariozechner/pi-tui": "*",
+    "@mariozechner/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "tsx": "*",
+    "@types/node": "*"
+  }
+}
