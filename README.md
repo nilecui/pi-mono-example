@@ -23,10 +23,13 @@ export DEEPSEEK_API_KEY=sk-...       # DeepSeek
 # 4. 运行任意示例
 npm run 01:chat
 npm run 02:employee
+npm run 06:prompt
+npm run 07:connect
 ```
 
 > **提示**：所有示例会自动检测已配置的 API Key，无需修改代码。
 > 将 `export ...` 加入 `~/.zshrc` 可永久生效。
+> 模块 06（pi-mom）和模块 07（pi-pods）部分示例不需要 API Key，可直接运行。
 
 ---
 
@@ -71,6 +74,7 @@ for await (const event of streamSimple(model, context, { apiKey })) {
 | `npm run 02:tools` | `02-agent-with-tools.ts` | Agent + 工具：文件读取模拟 |
 | `npm run 02:events` | `03-agent-events.ts` | 监听所有事件，理解 Agent 生命周期 |
 | `npm run 02:employee` | `04-employee-agent.ts` | **核心示例**：体现记忆/工具/持续工作三特征 |
+| `npm run 02:state` | `05-state-management.ts` | Agent 状态管理与持久化 |
 
 **"员工"类比：**
 
@@ -207,6 +211,73 @@ npx serve 05-pi-web-ui/
 
 ---
 
+## 模块 06：pi-mom — Slack AI 助手
+
+> 核心思想：一个运行在 Slack 中的 AI Bot，具备记忆、事件驱动和工具调用能力。
+
+| 脚本 | 文件 | 说明 |
+|------|------|------|
+| `npm run 06:prompt` | `01-system-prompt.ts` | 系统提示词动态构建（离线演示，无需 Slack/API Key） |
+| `npm run 06:events` | `02-event-system.ts` | 事件系统：immediate / one-shot / periodic 三种事件 |
+| `npm run 06:memory` | `03-memory-and-tools.ts` | 双层记忆结构 + 5 个工具 + context.jsonl vs log.jsonl |
+
+> **注意**：所有 06 示例均为离线演示，不需要 Slack 连接，也不需要 API Key。
+
+**核心设计：**
+
+| 概念 | 说明 |
+|------|------|
+| 双层记忆 | `MEMORY.md`（全局共享） + `<channelId>/MEMORY.md`（频道专属） |
+| 事件驱动 | JSON 文件写入 `events/` 目录即触发，支持即时/定时/周期三种类型 |
+| 工具集 | bash / read / write / edit / attach，每个工具都有 `label` 参数显示进度 |
+| 沙箱模式 | Docker（生产推荐）或 Host（开发便捷） |
+| `[SILENT]` | 周期事件无需上报时，Agent 回复 `[SILENT]`，Bot 不发送任何消息 |
+
+---
+
+## 模块 07：pi-pods — 自托管模型部署
+
+> 核心思想：用 pi-ai 统一 API 连接自托管的 vLLM 服务器，零 API 费用运行大模型。
+
+| 脚本 | 文件 | 说明 |
+|------|------|------|
+| `npm run 07:connect` | `01-connect-vllm.ts` | 连接本地 vLLM（OpenAI 兼容接口），一问一答 |
+| `npm run 07:stream` | `02-streaming-vllm.ts` | vLLM 流式输出，逐字打印 |
+| `npm run 07:tools` | `03-tool-calling-vllm.ts` | vLLM 工具调用（Qwen2.5 原生支持 Function Calling） |
+| `npm run 07:router` | `04-multi-model-router.ts` | 多模型路由器：根据任务类型自动选择模型 |
+
+**前置条件：**
+
+```bash
+# vLLM 服务器需要已启动（本地或远程 GPU 服务器）
+export VLLM_BASE_URL=http://your-gpu:8000/v1   # 默认 http://192.168.12.178:8383/v1
+export VLLM_MODEL_ID=Qwen2.5-32B-Instruct      # 可选，指定模型名
+
+npm run 07:connect
+```
+
+**核心 API 速查：**
+
+```typescript
+import { completeSimple, streamSimple } from "@mariozechner/pi-ai";
+import type { Model } from "@mariozechner/pi-ai";
+
+// 构造指向 vLLM 的 Model 对象
+const vllmModel: Model<"openai-completions"> = {
+  id: "Qwen2.5-32B-Instruct",
+  name: "Qwen2.5-32B-Instruct",
+  api: "openai-completions",        // ← vLLM 兼容 OpenAI 格式
+  provider: "vllm",
+  baseUrl: "http://your-gpu:8000/v1", // ← 指向你的 vLLM 服务器
+  // ...其他配置
+};
+
+// 调用方式和 Claude/GPT 完全一致！
+const reply = await completeSimple(vllmModel, context, { apiKey: "not-needed" });
+```
+
+---
+
 ## 支持的 API Key 环境变量
 
 | Provider | 环境变量 | 备注 |
@@ -220,6 +291,7 @@ npx serve 05-pi-web-ui/
 | Groq | `GROQ_API_KEY` | 高速推理 |
 | Mistral | `MISTRAL_API_KEY` | 欧洲厂商 |
 | 自定义接口 | `CUSTOM_BASE_URL` + `CUSTOM_API_KEY` | 见 `01:custom` |
+| vLLM 自托管 | `VLLM_BASE_URL` + `VLLM_MODEL_ID` | 见 `07:connect` |
 
 ## 常见问题
 

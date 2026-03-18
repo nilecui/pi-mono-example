@@ -21,7 +21,11 @@
     "05:proxy":     "tsx 05-pi-web-ui/03-cors-proxy.ts",
     "06:prompt":    "tsx 06-pi-mom/01-system-prompt.ts",
     "06:events":    "tsx 06-pi-mom/02-event-system.ts",
-    "06:memory":    "tsx 06-pi-mom/03-memory-and-tools.ts"
+    "06:memory":    "tsx 06-pi-mom/03-memory-and-tools.ts",
+    "07:connect":   "tsx 07-pi-pods/01-connect-vllm.ts",
+    "07:stream":    "tsx 07-pi-pods/02-streaming-vllm.ts",
+    "07:tools":     "tsx 07-pi-pods/03-tool-calling-vllm.ts",
+    "07:router":    "tsx 07-pi-pods/04-multi-model-router.ts"
   },
   "dependencies": {
     "@mariozechner/pi-ai": "*",
